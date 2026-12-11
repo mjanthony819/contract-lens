@@ -60,3 +60,11 @@ test('number to integer without bounds finds fractional witness',()=>broken({typ
 test('invalid supported constraint requires review',()=>assert.ok(unsupported({type:'string',minLength:-2}).length));
 
 test('response enum title describes candidate expansion',()=>{const r=diff({type:'string',enum:['a']},{type:'string',enum:['a','b']},'response');assert.ok(r.findings[0].message.includes('response enum expanded beyond baseline'))});
+// Response findings are computed with the candidate as the source schema, so
+// every reason must name what the CANDIDATE may now return. These used to be
+// left in the request wording, which read as if the change went the other way.
+test('response type change names the candidate type first',()=>{const r=diff({type:'integer'},{type:'number'},'response');assert.equal(r.findings.length,1);assert.equal(r.findings[0].message,'$: candidate may return number where the baseline declares integer')});
+test('response additional-properties closure names the candidate behaviour',()=>{const r=diff({type:'object',additionalProperties:false},{type:'object',additionalProperties:true},'response');assert.equal(r.findings.length,1);assert.equal(r.findings[0].message,'$: candidate may return additional properties the baseline disallows')});
+test('response property drop names the candidate behaviour',()=>{const r=diff({type:'object',properties:{x:{type:'string'}},additionalProperties:false},{type:'object',properties:{x:{type:'string'},y:{type:'string'}},additionalProperties:false},'response');assert.equal(r.findings.length,1);assert.equal(r.findings[0].message,'$.y: candidate may return a property the baseline does not declare')});
+test('response baseline property left unconstrained names the candidate behaviour',()=>{const r=diff({type:'object',properties:{x:{type:'string'}}},{type:'object'},'response');assert.equal(r.findings.length,1);assert.equal(r.findings[0].message,'$.x: candidate leaves a baseline-declared property unconstrained')});
+test('request reasons keep the baseline-to-candidate wording',()=>{assert.equal(diff({type:'number'},{type:'integer'}).findings[0].message,'$: type number -> integer');assert.equal(diff({type:'object',additionalProperties:true},{type:'object',additionalProperties:false}).findings[0].message,'$: additional properties disallowed')});
