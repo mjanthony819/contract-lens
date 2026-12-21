@@ -65,7 +65,7 @@ If the session file was saved for a different baseline/candidate pair, has no fi
 ## Supported checks
 
 - Exact path + HTTP method matching, existing operation removal, additive operation list.
-- Inherited path parameters with operation overrides; new required parameters; optional-to-required changes; changed serialization settings sent to manual review.
+- Inherited path parameters with operation overrides; new required parameters; optional-to-required changes; existing parameter removal (a baseline-only parameter is reported as breaking, and moving one between the path item and the operation is not a removal); changed serialization settings sent to manual review.
 - Required request bodies and request media type removal.
 - Local JSON Pointer `$ref` resolution, including `~1` and `~0`, with cycle/depth boundaries.
 - Typed scalar/object/array schemas: enum, nullable, required properties, additional-property closure/schema, nested properties, array items, inclusive/exclusive numeric bounds, string length and array item bounds.
@@ -80,7 +80,7 @@ This is a focused prototype, not an OpenAPI validator, full JSON Schema solver o
 - External refs are never fetched. Recursive refs and `$ref` siblings need review.
 - `allOf`, `oneOf`, `anyOf`, `not`, formats, regex patterns, unknown schema keywords and readOnly/writeOnly projections require review.
 - Authentication, authorization, parameter serialization semantics, response headers, actual status frequencies, server behavior, business rules and performance are not modeled.
-- Removed statuses, missing response bodies, deleted parameters and some content/header changes are not exhaustive checks. Server defaults and consumer-specific tolerance can change real-world outcomes.
+- Removed statuses, missing response bodies and some content/header changes are not exhaustive checks. Server defaults and consumer-specific tolerance can change real-world outcomes.
 - Bounded witnesses can miss a counterexample. Candidate search caps lengths, array sizes, depth and candidate count; it is not a minimality guarantee.
 - Related schema changes in the same location are grouped, so a verified witness may demonstrate one reason rather than all reasons listed.
 - Malformed schemas are not fully validated. Use a dedicated OpenAPI linter first.
